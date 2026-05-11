@@ -19,25 +19,18 @@ import { CouponInfo } from './components/CouponInfo'
 import { QRCodeArea } from './components/QRCodeArea'
 import { Footer } from './components/Footer'
 
+// Shared types live in ./types.js — referenced via JSDoc `import('./types').XYZ`.
+
 /**
- * @typedef {'pending' | 'used' | 'expired'} OrderStatus
- *
- * @typedef {Object} CouponInfoData
- * @property {string} name
- * @property {string} validity
- * @property {number} amount
- * @property {string} [iconSrc]
- * @property {string} [iconAlt]
- *
  * @typedef {Object} QRCodeOrderPageProps
- * @property {OrderStatus} status
+ * @property {import('./types').OrderStatus} status
  * @property {string} title
  * @property {string} [subtitle]
  * @property {'h1' | 'h2' | 'h3'} [titleAs]
  * @property {string} qrCodeUrl
  * @property {string} [timestamp]
  * @property {() => void} [onRefresh]
- * @property {CouponInfoData} coupon
+ * @property {import('./types').CouponInfoData} coupon
  */
 
 /** @param {QRCodeOrderPageProps} props */
@@ -69,6 +62,27 @@ export function QRCodeOrderPage({
 ```
 
 ```js
+// types.js
+// Shared JSDoc typedefs used across the component and all subcomponents.
+// Keep this file free of imports from any component file to avoid reverse dependencies.
+
+/**
+ * @typedef {'pending' | 'used' | 'expired'} OrderStatus
+ */
+
+/**
+ * @typedef {Object} CouponInfoData
+ * @property {string} name
+ * @property {string} validity
+ * @property {number} amount
+ * @property {string} [iconSrc]
+ * @property {string} [iconAlt]
+ */
+
+export {}
+```
+
+```js
 // utils/cn.js
 export function cn(...classes) {
   return classes.filter(Boolean).join(' ')
@@ -78,7 +92,7 @@ export function cn(...classes) {
 ```jsx
 // components/Header.jsx
 /**
- * @typedef {import('../QRCodeOrderPage').OrderStatus} OrderStatus
+ * @typedef {import('../types').OrderStatus} OrderStatus
  *
  * @typedef {Object} HeaderProps
  * @property {OrderStatus} status
@@ -108,7 +122,7 @@ export function Header({ status, title, subtitle, titleAs: Heading = 'h1' }) {
 ```jsx
 // components/CouponInfo.jsx
 /**
- * @typedef {import('../QRCodeOrderPage').CouponInfoData} CouponInfoData
+ * @typedef {import('../types').CouponInfoData} CouponInfoData
  *
  * @typedef {Object} CouponInfoProps
  * @property {CouponInfoData} coupon
@@ -142,7 +156,7 @@ export function CouponInfo({ coupon }) {
 import { cn } from '../utils/cn'
 
 /**
- * @typedef {import('../QRCodeOrderPage').OrderStatus} OrderStatus
+ * @typedef {import('../types').OrderStatus} OrderStatus
  *
  * @typedef {Object} QRCodeAreaProps
  * @property {OrderStatus} status
@@ -172,7 +186,7 @@ export function QRCodeArea({ status, qrCodeUrl }) {
 ```jsx
 // components/Footer.jsx
 /**
- * @typedef {import('../QRCodeOrderPage').OrderStatus} OrderStatus
+ * @typedef {import('../types').OrderStatus} OrderStatus
  *
  * @typedef {Object} FooterProps
  * @property {OrderStatus} status
@@ -278,4 +292,4 @@ export { QRCodeOrderPage } from './QRCodeOrderPage'
 - Buttons must have an accessible name via visible text or `aria-label`; do not add `aria-label` when visible text already names the action.
 - Do not hardcode heading levels in reusable components when the component may be embedded in a page. Accept an `as`/`titleAs` prop for the main heading when needed.
 - Export components with named exports. Avoid default exports unless the existing project convention requires them.
-- Add an `index.js` barrel that re-exports the root component. (No type re-exports — JSDoc typedefs are imported directly via `import('./QRCodeOrderPage').OrderStatus` where needed.)
+- Add an `index.js` barrel that re-exports the root component. (No type re-exports — shared JSDoc typedefs live in `types.js` and are imported via `import('./types').OrderStatus` where needed.)

@@ -558,7 +558,7 @@ Rules for the directory tree:
 | Framework / Language | Directory tree adjustment |
 |---|---|
 | React + TypeScript | Use `.tsx` for components, `.ts` for utils/index, and include `types.ts` for shared `OrderStatus` / `CouponInfoData`. The barrel re-exports the component **and** public types. |
-| React + JavaScript | Use `.jsx` for components, `.js` for utils/index. **Drop `types.ts`** — declare a JSDoc `@typedef` block at the top of the root `.jsx` file and reference it from children via `import('../QRCodeOrderPage').OrderStatus`. The barrel re-exports the component only. |
+| React + JavaScript | Use `.jsx` for components, `.js` for utils/index. **Replace `types.ts` with `types.js`** — declare shared JSDoc `@typedef` blocks (status unions, data shapes) inside `types.js`. Reference them via `import('./types').XYZ` from the root component (same directory as `types.js`) and via `import('../types').XYZ` from subcomponents under `components/` (one level deeper). The barrel re-exports the component only. Do not declare shared typedefs inside the root `.jsx` — that creates a reverse dependency from children to the parent file. |
 | Vue 3 + TypeScript | Use `.vue` SFCs with `<script setup lang="ts">`, `index.ts`, and `types.ts`. |
 | Vue 3 + JavaScript | Use `.vue` SFCs with `<script setup>`, `index.js`, and root-level JSDoc typedefs. Do not create `types.ts`. |
 | Vue 2 + TypeScript | Use `.vue` SFCs with Options API, `<script lang="ts">`, `Vue.extend`, `PropType`, `index.ts`, and `types.ts`. |

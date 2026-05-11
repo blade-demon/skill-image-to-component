@@ -21,25 +21,18 @@ import { CouponInfo } from './components/CouponInfo'
 import { QRCodeArea } from './components/QRCodeArea'
 import { Footer } from './components/Footer'
 
+// Shared types live in ./types.js — referenced via JSDoc `import('./types').XYZ`.
+
 /**
- * @typedef {'pending' | 'used' | 'expired'} OrderStatus
- *
- * @typedef {Object} CouponInfoData
- * @property {string} name
- * @property {string} validity
- * @property {number} amount
- * @property {string} [iconSrc]
- * @property {string} [iconAlt]
- *
  * @typedef {Object} QRCodeOrderPageProps
- * @property {OrderStatus} status
+ * @property {import('./types').OrderStatus} status
  * @property {string} title
  * @property {string} [subtitle]
  * @property {'h1' | 'h2' | 'h3'} [titleAs]
  * @property {string} qrCodeUrl
  * @property {string} [timestamp]
  * @property {() => void} [onRefresh]
- * @property {CouponInfoData} coupon
+ * @property {import('./types').CouponInfoData} coupon
  */
 
 const STATUS_CLASS = {
@@ -74,6 +67,27 @@ export function QRCodeOrderPage({
 ```
 
 ```js
+// types.js
+// Shared JSDoc typedefs used across the component and all subcomponents.
+// Keep this file free of imports from any component file to avoid reverse dependencies.
+
+/**
+ * @typedef {'pending' | 'used' | 'expired'} OrderStatus
+ */
+
+/**
+ * @typedef {Object} CouponInfoData
+ * @property {string} name
+ * @property {string} validity
+ * @property {number} amount
+ * @property {string} [iconSrc]
+ * @property {string} [iconAlt]
+ */
+
+export {}
+```
+
+```js
 // utils/cn.js
 export function cn(...classes) {
   return classes.filter(Boolean).join(' ')
@@ -85,7 +99,7 @@ export function cn(...classes) {
 import styles from './Header.module.css'
 
 /**
- * @typedef {import('../QRCodeOrderPage').OrderStatus} OrderStatus
+ * @typedef {import('../types').OrderStatus} OrderStatus
  *
  * @typedef {Object} HeaderProps
  * @property {OrderStatus} status
@@ -117,7 +131,7 @@ export function Header({ status, title, subtitle, titleAs: Heading = 'h1' }) {
 import styles from './CouponInfo.module.css'
 
 /**
- * @typedef {import('../QRCodeOrderPage').CouponInfoData} CouponInfoData
+ * @typedef {import('../types').CouponInfoData} CouponInfoData
  *
  * @typedef {Object} CouponInfoProps
  * @property {CouponInfoData} coupon
@@ -146,7 +160,7 @@ import styles from './QRCodeArea.module.css'
 import { cn } from '../utils/cn'
 
 /**
- * @typedef {import('../QRCodeOrderPage').OrderStatus} OrderStatus
+ * @typedef {import('../types').OrderStatus} OrderStatus
  *
  * @typedef {Object} QRCodeAreaProps
  * @property {OrderStatus} status
@@ -174,7 +188,7 @@ export function QRCodeArea({ status, qrCodeUrl }) {
 import styles from './Footer.module.css'
 
 /**
- * @typedef {import('../QRCodeOrderPage').OrderStatus} OrderStatus
+ * @typedef {import('../types').OrderStatus} OrderStatus
  *
  * @typedef {Object} FooterProps
  * @property {OrderStatus} status
