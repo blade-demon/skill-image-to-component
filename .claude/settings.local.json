@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -c \"from PIL import Image; print\\('PIL ok'\\)\")",
+      "Bash(convert --version)",
+      "Bash(python3 -c \"import struct, zlib, base64; print\\('struct/zlib ok'\\)\")",
+      "Bash(python3 -m pip list)",
+      "mcp__mcp-registry__search_mcp_registry",
+      "mcp__mcp-registry__list_connectors",
+      "Bash(mkdir -p /Users/blade/.claude/skills/image-to-component/demos/case-real-finance)",
+      "Bash(rm -rf /Users/blade/.claude/skills/image-to-component/demos)",
+      "Bash(rm /Users/blade/.claude/skills/image-to-component/tests/generate-fixtures.py)",
+      "Bash(rm -rf /Users/blade/.claude/skills/image-to-component/tests/case-A-coupon-states)",
+      "Bash(rm -rf /Users/blade/.claude/skills/image-to-component/tests/case-B-list-detail)",
+      "Bash(rm -rf /Users/blade/.claude/skills/image-to-component/tests/case-C-login-form)",
+      "mcp__codex__codex"
+    ]
+  }
+}
